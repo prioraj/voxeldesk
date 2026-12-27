@@ -21,6 +21,11 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+try:
+    from server.amd_gpu import AmdGpuMonitor
+except ImportError:
+    from amd_gpu import AmdGpuMonitor
+
 
 class TelemetryCollector:
     """Collects non-blocking system metrics with rate deltas."""
@@ -30,6 +35,7 @@ class TelemetryCollector:
         self._last_net = psutil.net_io_counters()
         self._last_disk = psutil.disk_io_counters()
         self._nvidia_smi = shutil.which("nvidia-smi")
+        self._amd_gpu = AmdGpuMonitor() if not self._nvidia_smi else None
         self._gpu_check_at = 0.0
         self._cached_gpu: dict[str, Any] = {"available": False}
         self._procs_check_at = 0.0
@@ -43,9 +49,17 @@ class TelemetryCollector:
         self._boot_time = psutil.boot_time()
 
     def _poll_gpu(self, now: float) -> dict[str, Any]:
-        if not self._nvidia_smi or (now - self._gpu_check_at) < 2.0:
+        if (now - self._gpu_check_at) < 1.0:
             return self._cached_gpu
         self._gpu_check_at = now
+
+        if self._amd_gpu and self._amd_gpu.available:
+            self._cached_gpu = self._amd_gpu.read()
+            return self._cached_gpu
+
+        if not self._nvidia_smi:
+            return self._cached_gpu
+
         try:
             out = subprocess.check_output(
                 [
@@ -63,6 +77,7 @@ class TelemetryCollector:
                 if len(parts) >= 5:
                     self._cached_gpu = {
                         "available": True,
+                        "vendor": "nvidia",
                         "name": parts[0],
                         "util_percent": float(parts[1]),
                         "temp_c": float(parts[2]),
@@ -245,6 +260,8 @@ async def lifespan(_: FastAPI):
             await task
         except asyncio.CancelledError:
             pass
+        if collector._amd_gpu:
+            collector._amd_gpu.close()
 
 
 app = FastAPI(title="VoxelDesk Telemetry Bridge", lifespan=lifespan)

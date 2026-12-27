@@ -1,7 +1,7 @@
 {
   "name": "voxeldesk",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Interactive 3D PC telemetry visualizer powered by Three.js and Python/FastAPI",
   "type": "module",
   "scripts": {

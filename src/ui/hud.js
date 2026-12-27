@@ -209,13 +209,15 @@ export class HudController {
 
     if (t.gpu?.available) {
       const gu = t.gpu.util_percent ?? 0;
+      const tempPart = t.gpu.temp_c != null ? `${t.gpu.temp_c}°C` : '';
+      const memPart = t.gpu.mem_total_gb ? `${t.gpu.mem_used_gb}/${t.gpu.mem_total_gb}G` : '';
       this.els.statGpu.textContent = `${gu.toFixed(0)}%`;
-      this.els.statGpuSub.textContent = `${t.gpu.temp_c ?? '--'}°C · ${t.gpu.mem_used_gb}/${t.gpu.mem_total_gb}G`;
+      this.els.statGpuSub.textContent = [tempPart, memPart].filter(Boolean).join(' · ') || (t.gpu.name ?? 'Active');
       this.els.barGpu.style.width = `${Math.min(100, gu)}%`;
       this.els.barGpu.style.background = '#c084fc';
     } else {
       this.els.statGpu.textContent = 'N/A';
-      this.els.statGpuSub.textContent = 'No NVIDIA GPU';
+      this.els.statGpuSub.textContent = 'No GPU sensor';
       this.els.barGpu.style.width = '0%';
     }
 
@@ -269,11 +271,14 @@ export class HudController {
       }
     } else if (info.type === 'gpu') {
       if (t.gpu?.available) {
+        const tempStr = t.gpu.temp_c != null ? ` · ${t.gpu.temp_c}°C` : '';
+        const pwrStr = t.gpu.power_w != null ? ` · ${t.gpu.power_w}W` : '';
+        const clkStr = t.gpu.clock_mhz != null ? ` · ${t.gpu.clock_mhz} MHz` : '';
         html += `<div class="tt-line">${t.gpu.name}</div>`;
-        html += `<div class="tt-line">Util: <strong>${t.gpu.util_percent}%</strong> · ${t.gpu.temp_c}°C</div>`;
-        html += `<div class="tt-muted">VRAM: ${t.gpu.mem_used_gb} / ${t.gpu.mem_total_gb} GB</div>`;
+        html += `<div class="tt-line">Util: <strong>${t.gpu.util_percent}%</strong>${tempStr}${pwrStr}</div>`;
+        html += `<div class="tt-muted">VRAM: ${t.gpu.mem_used_gb} / ${t.gpu.mem_total_gb} GB${clkStr}</div>`;
       } else {
-        html += `<div class="tt-muted">No NVIDIA GPU telemetry detected</div>`;
+        html += `<div class="tt-muted">No GPU telemetry detected</div>`;
       }
     } else if (info.type === 'network') {
       html += `<div class="tt-line">↓ ${t.network?.down_mbps} Mbps · ↑ ${t.network?.up_mbps} Mbps</div>`;
