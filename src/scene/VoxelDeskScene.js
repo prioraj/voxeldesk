@@ -20,8 +20,8 @@ export class VoxelDeskScene {
     this._lastTime = performance.now();
 
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color('#04070f');
-    this.scene.fog = new THREE.FogExp2('#04070f', 0.0175);
+    this.scene.background = new THREE.Color('#060606');
+    this.scene.fog = new THREE.FogExp2('#060606', 0.0175);
 
     this.camera = new THREE.PerspectiveCamera(
       46,
@@ -69,17 +69,17 @@ export class VoxelDeskScene {
   }
 
   _buildLights() {
-    this.scene.add(new THREE.AmbientLight('#1f3b5c', 0.85));
+    this.scene.add(new THREE.AmbientLight('#404040', 0.9));
 
-    const keyLight = new THREE.DirectionalLight('#7df9ff', 1.25);
+    const keyLight = new THREE.DirectionalLight('#f5f5f5', 1.3);
     keyLight.position.set(18, 28, 16);
     this.scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight('#c084fc', 0.75);
+    const rimLight = new THREE.DirectionalLight('#a3a3a3', 0.7);
     rimLight.position.set(-22, 16, -18);
     this.scene.add(rimLight);
 
-    const coreLight = new THREE.PointLight('#00f5d4', 18, 42, 1.4);
+    const coreLight = new THREE.PointLight('#00ff66', 14, 42, 1.4);
     coreLight.position.set(0, 7, -1);
     this.scene.add(coreLight);
   }

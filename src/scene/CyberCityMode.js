@@ -39,15 +39,15 @@ export class CyberCityMode {
 
   _buildGroundAndSkyline() {
     const gridTex = createGridTexture({
-      bg: '#040812',
-      minorColor: 'rgba(0, 245, 212, 0.06)',
-      majorColor: 'rgba(0, 245, 212, 0.2)',
+      bg: '#070707',
+      minorColor: 'rgba(255, 255, 255, 0.05)',
+      majorColor: 'rgba(255, 255, 255, 0.14)',
     });
     const floorMat = new THREE.MeshStandardMaterial({
       map: gridTex,
       roughness: 0.45,
       metalness: 0.6,
-      emissive: '#02121e',
+      emissive: '#0a0a0a',
       emissiveIntensity: 0.35,
     });
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), floorMat);
@@ -57,16 +57,16 @@ export class CyberCityMode {
 
     // Subtle distant ambient skyline ring for depth
     const skylineMat = new THREE.MeshStandardMaterial({
-      color: '#070e1c',
+      color: '#111111',
       roughness: 0.7,
       metalness: 0.5,
-      emissive: '#031120',
+      emissive: '#0a0a0a',
       emissiveIntensity: 0.5,
     });
     const rimMat = new THREE.MeshBasicMaterial({
-      color: '#0c3b4c',
+      color: '#525252',
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.42,
     });
     const count = 48;
     const dummy = new THREE.Object3D();
@@ -93,7 +93,7 @@ export class CyberCityMode {
     // Glowing district rings
     const ringGeo = new THREE.RingGeometry(19.5, 19.72, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#00f5d4',
+      color: '#00ff66',
       transparent: true,
       opacity: 0.28,
       side: THREE.DoubleSide,
@@ -111,10 +111,10 @@ export class CyberCityMode {
     const plinth = new THREE.Mesh(
       new THREE.BoxGeometry(11.4, 0.55, 9.2),
       new THREE.MeshStandardMaterial({
-        color: '#0b1324',
+        color: '#141414',
         metalness: 0.75,
         roughness: 0.35,
-        emissive: '#06202e',
+        emissive: '#0d0d0d',
         emissiveIntensity: 0.5,
       })
     );
@@ -123,12 +123,12 @@ export class CyberCityMode {
 
     const edge = new THREE.LineSegments(
       new THREE.EdgesGeometry(plinth.geometry),
-      new THREE.LineBasicMaterial({ color: '#00f5d4', transparent: true, opacity: 0.55 })
+      new THREE.LineBasicMaterial({ color: '#00ff66', transparent: true, opacity: 0.5 })
     );
     edge.position.copy(plinth.position);
     this.cpuGroup.add(edge);
 
-    const label = createLabelSprite('CPU DISTRICT', '#00f5d4');
+    const label = createLabelSprite('CPU DISTRICT', '#00ff66');
     label.position.set(0, 0.7, -6.5);
     this.cpuGroup.add(label);
 
@@ -164,10 +164,10 @@ export class CyberCityMode {
       root.position.set(x, 0.55, z);
 
       const bodyMat = new THREE.MeshStandardMaterial({
-        color: '#0e172a',
-        emissive: '#00f5d4',
+        color: '#171717',
+        emissive: '#00ff66',
         emissiveMap: winTex,
-        emissiveIntensity: 1.15,
+        emissiveIntensity: 1.05,
         metalness: 0.65,
         roughness: 0.3,
       });
@@ -176,13 +176,13 @@ export class CyberCityMode {
       body.userData = { type: 'cpu', index: i, label: `CPU Core ${i}` };
       root.add(body);
 
-      const capMat = new THREE.MeshBasicMaterial({ color: '#00f5d4' });
+      const capMat = new THREE.MeshBasicMaterial({ color: '#00ff66' });
       const cap = new THREE.Mesh(new THREE.BoxGeometry(width * 1.06, 0.16, depth * 1.06), capMat);
       cap.position.y = 1.08;
       root.add(cap);
 
       const spireMat = new THREE.MeshBasicMaterial({
-        color: '#7df9ff',
+        color: '#f5f5f5',
         transparent: true,
         opacity: 0.85,
       });
@@ -204,10 +204,10 @@ export class CyberCityMode {
     const base = new THREE.Mesh(
       new THREE.BoxGeometry(5.8, 0.45, 7.6),
       new THREE.MeshStandardMaterial({
-        color: '#0b1324',
+        color: '#141414',
         metalness: 0.75,
         roughness: 0.35,
-        emissive: '#052229',
+        emissive: '#0d0d0d',
         emissiveIntensity: 0.5,
       })
     );
@@ -218,12 +218,12 @@ export class CyberCityMode {
 
     const edge = new THREE.LineSegments(
       new THREE.EdgesGeometry(base.geometry),
-      new THREE.LineBasicMaterial({ color: '#38bdf8', transparent: true, opacity: 0.55 })
+      new THREE.LineBasicMaterial({ color: '#e5e5e5', transparent: true, opacity: 0.45 })
     );
     edge.position.copy(base.position);
     this.ramGroup.add(edge);
 
-    const label = createLabelSprite('RAM MATRIX', '#38bdf8');
+    const label = createLabelSprite('RAM MATRIX', '#f5f5f5');
     label.position.set(0, 1.35, -5.2);
     this.ramGroup.add(label);
 
@@ -236,8 +236,8 @@ export class CyberCityMode {
       for (let z = 0; z < rows; z++) {
         for (let x = 0; x < cols; x++) {
           const mat = new THREE.MeshStandardMaterial({
-            color: '#0f172a',
-            emissive: '#38bdf8',
+            color: '#171717',
+            emissive: '#e5e5e5',
             emissiveIntensity: 0.08,
             metalness: 0.4,
             roughness: 0.3,
@@ -275,7 +275,7 @@ export class CyberCityMode {
       const pad = new THREE.Mesh(
         new THREE.BoxGeometry(3.2, 0.45, 2.5),
         new THREE.MeshStandardMaterial({
-          color: '#0b1324',
+          color: '#141414',
           metalness: 0.7,
           roughness: 0.35,
         })
@@ -287,7 +287,7 @@ export class CyberCityMode {
       const outer = new THREE.Mesh(
         new THREE.BoxGeometry(1.75, maxH, 1.75),
         new THREE.MeshStandardMaterial({
-          color: '#0f172a',
+          color: '#171717',
           transparent: true,
           opacity: 0.38,
           metalness: 0.8,
@@ -301,15 +301,15 @@ export class CyberCityMode {
 
       const wire = new THREE.LineSegments(
         new THREE.EdgesGeometry(outer.geometry),
-        new THREE.LineBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.55 })
+        new THREE.LineBasicMaterial({ color: '#a3a3a3', transparent: true, opacity: 0.5 })
       );
       wire.position.copy(outer.position);
       root.add(wire);
 
       const fillMat = new THREE.MeshStandardMaterial({
-        color: '#f59e0b',
-        emissive: '#f59e0b',
-        emissiveIntensity: 1.4,
+        color: '#e5e5e5',
+        emissive: '#e5e5e5',
+        emissiveIntensity: 1.15,
         roughness: 0.25,
       });
       const fill = new THREE.Mesh(new THREE.BoxGeometry(1.32, 1, 1.32), fillMat);
@@ -317,7 +317,7 @@ export class CyberCityMode {
       root.add(fill);
 
       const ioRingMat = new THREE.MeshBasicMaterial({
-        color: '#34d399',
+        color: '#00ff66',
         transparent: true,
         opacity: 0.45,
         side: THREE.DoubleSide,
@@ -327,7 +327,7 @@ export class CyberCityMode {
       ioRing.position.y = 0.5;
       root.add(ioRing);
 
-      const label = createLabelSprite(disk.device || `DISK ${idx}`, '#f59e0b');
+      const label = createLabelSprite(disk.device || `DISK ${idx}`, '#e5e5e5');
       label.scale.set(2.8, 0.7, 1);
       label.position.set(0, maxH + 1.25, 0);
       root.add(label);
@@ -345,10 +345,10 @@ export class CyberCityMode {
     const base = new THREE.Mesh(
       new THREE.CylinderGeometry(3.2, 3.6, 0.55, 8),
       new THREE.MeshStandardMaterial({
-        color: '#0e1326',
+        color: '#141414',
         metalness: 0.8,
         roughness: 0.3,
-        emissive: '#1d0d3a',
+        emissive: '#0c0c0c',
         emissiveIntensity: 0.55,
       })
     );
@@ -356,9 +356,9 @@ export class CyberCityMode {
     this.gpuGroup.add(base);
 
     this.gpuCoreMat = new THREE.MeshStandardMaterial({
-      color: '#a855f7',
-      emissive: '#a855f7',
-      emissiveIntensity: 1.5,
+      color: '#f5f5f5',
+      emissive: '#f5f5f5',
+      emissiveIntensity: 1.35,
       metalness: 0.3,
       roughness: 0.15,
     });
@@ -370,7 +370,7 @@ export class CyberCityMode {
 
     this.gpuRingA = new THREE.Mesh(
       new THREE.TorusGeometry(2.15, 0.08, 12, 48),
-      new THREE.MeshBasicMaterial({ color: '#c084fc', transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: '#e5e5e5', transparent: true, opacity: 0.85 })
     );
     this.gpuRingA.position.y = 3.2;
     this.gpuRingA.rotation.x = Math.PI / 2.6;
@@ -378,13 +378,13 @@ export class CyberCityMode {
 
     this.gpuRingB = new THREE.Mesh(
       new THREE.TorusGeometry(2.55, 0.05, 12, 48),
-      new THREE.MeshBasicMaterial({ color: '#ec4899', transparent: true, opacity: 0.7 })
+      new THREE.MeshBasicMaterial({ color: '#00ff66', transparent: true, opacity: 0.65 })
     );
     this.gpuRingB.position.y = 3.2;
     this.gpuRingB.rotation.y = Math.PI / 3;
     this.gpuGroup.add(this.gpuRingB);
 
-    const label = createLabelSprite('GPU REACTOR', '#c084fc');
+    const label = createLabelSprite('GPU REACTOR', '#f5f5f5');
     label.position.set(0, 0.8, 3.8);
     this.gpuGroup.add(label);
   }
@@ -405,9 +405,9 @@ export class CyberCityMode {
     const hubTop = new THREE.Vector3(0, 4.8, -1);
 
     const pylonMat = new THREE.MeshStandardMaterial({
-      color: '#0e172a',
-      emissive: '#00e5ff',
-      emissiveIntensity: 0.7,
+      color: '#171717',
+      emissive: '#00ff66',
+      emissiveIntensity: 0.55,
       metalness: 0.7,
       roughness: 0.25,
     });
@@ -432,7 +432,7 @@ export class CyberCityMode {
 
       const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(36));
       const lineMat = new THREE.LineBasicMaterial({
-        color: idx === 0 || idx === 4 || idx === 5 ? '#00e5ff' : '#38bdf8',
+        color: idx === 0 || idx === 4 || idx === 5 ? '#00ff66' : '#a3a3a3',
         transparent: true,
         opacity: 0.3,
       });
@@ -445,7 +445,7 @@ export class CyberCityMode {
     for (let i = 0; i < 42; i++) {
       const isDown = i % 2 === 0;
       const mat = new THREE.MeshBasicMaterial({
-        color: isDown ? '#00f5ff' : '#ff5da2',
+        color: isDown ? '#00ff66' : '#f5f5f5',
         transparent: true,
         opacity: 0.95,
       });
@@ -504,7 +504,7 @@ export class CyberCityMode {
       const v = this.ramVoxels[i];
       const active = v.threshold <= ramRatio;
       const wave = 0.85 + 0.15 * Math.sin(this._pulseTime * 2.4 + i * 0.25);
-      v.mat.emissive.copy(active ? ramColor : new THREE.Color('#13243b'));
+      v.mat.emissive.copy(active ? ramColor : new THREE.Color('#1a1a1a'));
       v.mat.emissiveIntensity = active ? 1.15 * wave : 0.08;
       v.mat.opacity = active ? 0.92 : 0.2;
     }

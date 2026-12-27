@@ -1,7 +1,7 @@
 function barColor(pct) {
   if (pct >= 80) return '#ff2a6d';
   if (pct >= 55) return '#f59e0b';
-  return '#00f5d4';
+  return '#00ff66';
 }
 
 function formatUptime(sec = 0) {
@@ -68,13 +68,13 @@ export class HudController {
           <div class="stat-label">Disk I/O</div>
           <div class="stat-value" id="stat-disk">--</div>
           <div class="stat-sub" id="stat-disk-sub">R/W MB/s</div>
-          <div class="stat-bar"><div class="stat-bar-fill" id="bar-disk" style="width:0%;background:#f59e0b"></div></div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="bar-disk" style="width:0%;background:#d4d4d4"></div></div>
         </div>
         <div class="hud-panel stat-card">
           <div class="stat-label">Network</div>
           <div class="stat-value" id="stat-net">--</div>
           <div class="stat-sub" id="stat-net-sub">↓0 ↑0 Mbps</div>
-          <div class="stat-bar"><div class="stat-bar-fill" id="bar-net" style="width:0%;background:#38bdf8"></div></div>
+          <div class="stat-bar"><div class="stat-bar-fill" id="bar-net" style="width:0%;background:#e5e5e5"></div></div>
         </div>
       </div>
 
@@ -214,7 +214,7 @@ export class HudController {
       this.els.statGpu.textContent = `${gu.toFixed(0)}%`;
       this.els.statGpuSub.textContent = [tempPart, memPart].filter(Boolean).join(' · ') || (t.gpu.name ?? 'Active');
       this.els.barGpu.style.width = `${Math.min(100, gu)}%`;
-      this.els.barGpu.style.background = '#c084fc';
+      this.els.barGpu.style.background = '#f5f5f5';
     } else {
       this.els.statGpu.textContent = 'N/A';
       this.els.statGpuSub.textContent = 'No GPU sensor';

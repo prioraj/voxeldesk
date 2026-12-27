@@ -34,9 +34,9 @@ export class CircuitBoardMode {
 
   _buildPcbSubstrate() {
     const pcbTex = createGridTexture({
-      bg: '#04120f',
-      minorColor: 'rgba(16, 185, 129, 0.08)',
-      majorColor: 'rgba(0, 245, 212, 0.18)',
+      bg: '#090909',
+      minorColor: 'rgba(255, 255, 255, 0.05)',
+      majorColor: 'rgba(255, 255, 255, 0.14)',
       minorStep: 24,
       majorStep: 96,
     });
@@ -48,7 +48,7 @@ export class CircuitBoardMode {
         map: pcbTex,
         metalness: 0.45,
         roughness: 0.55,
-        emissive: '#021a14',
+        emissive: '#0c0c0c',
         emissiveIntensity: 0.35,
       })
     );
@@ -57,18 +57,18 @@ export class CircuitBoardMode {
 
     const rim = new THREE.LineSegments(
       new THREE.EdgesGeometry(board.geometry),
-      new THREE.LineBasicMaterial({ color: '#00f5d4', transparent: true, opacity: 0.5 })
+      new THREE.LineBasicMaterial({ color: '#00ff66', transparent: true, opacity: 0.48 })
     );
     rim.position.copy(board.position);
     this.group.add(rim);
 
-    // Corner mounting screws (gold pads)
+    // Corner mounting screws (brushed silver pads)
     const padGeo = new THREE.CylinderGeometry(0.65, 0.65, 0.12, 24);
     const padMat = new THREE.MeshStandardMaterial({
-      color: '#eab308',
+      color: '#d4d4d4',
       metalness: 0.9,
       roughness: 0.25,
-      emissive: '#6e5005',
+      emissive: '#333333',
       emissiveIntensity: 0.35,
     });
     const corners = [
@@ -86,7 +86,7 @@ export class CircuitBoardMode {
     // Subtle dark abyss floor below board
     const abyss = new THREE.Mesh(
       new THREE.PlaneGeometry(140, 140),
-      new THREE.MeshBasicMaterial({ color: '#02050a' })
+      new THREE.MeshBasicMaterial({ color: '#040404' })
     );
     abyss.rotation.x = -Math.PI / 2;
     abyss.position.y = -1.2;
@@ -101,7 +101,7 @@ export class CircuitBoardMode {
     const frame = new THREE.Mesh(
       new THREE.BoxGeometry(10.8, 0.5, 9.6),
       new THREE.MeshStandardMaterial({
-        color: '#1e293b',
+        color: '#1f1f1f',
         metalness: 0.85,
         roughness: 0.3,
       })
@@ -109,9 +109,9 @@ export class CircuitBoardMode {
     frame.position.y = 0.25;
     this.cpuGroup.add(frame);
 
-    // Perimeter gold socket pins
+    // Perimeter silver socket pins
     const pinGeo = new THREE.BoxGeometry(0.22, 0.2, 0.5);
-    const pinMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
+    const pinMat = new THREE.MeshBasicMaterial({ color: '#d4d4d4' });
     for (let i = -4.6; i <= 4.6; i += 0.7) {
       const pTop = new THREE.Mesh(pinGeo, pinMat);
       pTop.position.set(i, 0.14, -5.0);
@@ -120,7 +120,7 @@ export class CircuitBoardMode {
       this.cpuGroup.add(pTop, pBot);
     }
 
-    const label = createLabelSprite('CPU SOCKET', '#00f5d4');
+    const label = createLabelSprite('CPU SOCKET', '#00ff66');
     label.position.set(0, 0.8, -6.1);
     this.cpuGroup.add(label);
 
@@ -148,9 +148,9 @@ export class CircuitBoardMode {
       const col = i % cols;
       const row = Math.floor(i / cols);
       const mat = new THREE.MeshStandardMaterial({
-        color: '#0b1624',
-        emissive: '#00f5d4',
-        emissiveIntensity: 1.0,
+        color: '#171717',
+        emissive: '#00ff66',
+        emissiveIntensity: 0.9,
         metalness: 0.55,
         roughness: 0.25,
       });
@@ -172,7 +172,7 @@ export class CircuitBoardMode {
     this.ramGroup.position.set(9.2, 0, -2.5);
     this.group.add(this.ramGroup);
 
-    const label = createLabelSprite('DDR MEMORY', '#38bdf8');
+    const label = createLabelSprite('DDR MEMORY', '#f5f5f5');
     label.position.set(0, 0.9, -6.5);
     this.ramGroup.add(label);
 
@@ -183,7 +183,7 @@ export class CircuitBoardMode {
       const body = new THREE.Mesh(
         new THREE.BoxGeometry(1.1, 1.35, 10.6),
         new THREE.MeshStandardMaterial({
-          color: '#0f172a',
+          color: '#171717',
           metalness: 0.75,
           roughness: 0.3,
         })
@@ -195,8 +195,8 @@ export class CircuitBoardMode {
 
       for (let k = 0; k < segsPerStick; k++) {
         const segMat = new THREE.MeshStandardMaterial({
-          color: '#1e293b',
-          emissive: '#38bdf8',
+          color: '#262626',
+          emissive: '#e5e5e5',
           emissiveIntensity: 0.12,
         });
         const seg = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.28, 0.76), segMat);
@@ -237,26 +237,26 @@ export class CircuitBoardMode {
 
       const barBg = new THREE.Mesh(
         new THREE.BoxGeometry(3.4, 0.14, 0.65),
-        new THREE.MeshBasicMaterial({ color: '#0b1220' })
+        new THREE.MeshBasicMaterial({ color: '#0a0a0a' })
       );
       barBg.position.set(0, 0.65, 0.45);
       root.add(barBg);
 
       const barFillMat = new THREE.MeshStandardMaterial({
-        color: '#f59e0b',
-        emissive: '#f59e0b',
-        emissiveIntensity: 1.5,
+        color: '#e5e5e5',
+        emissive: '#e5e5e5',
+        emissiveIntensity: 1.25,
       });
       const barFill = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.2, 0.5), barFillMat);
       barFill.position.set(0, 0.72, 0.45);
       root.add(barFill);
 
-      const ledMat = new THREE.MeshBasicMaterial({ color: '#34d399' });
+      const ledMat = new THREE.MeshBasicMaterial({ color: '#00ff66' });
       const led = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.4), ledMat);
       led.position.set(-1.5, 0.7, -0.7);
       root.add(led);
 
-      const label = createLabelSprite(disk.device || `NVMe ${idx}`, '#f59e0b');
+      const label = createLabelSprite(disk.device || `NVMe ${idx}`, '#e5e5e5');
       label.scale.set(2.8, 0.7, 1);
       label.position.set(0, 0.85, 2.35);
       root.add(label);
@@ -274,7 +274,7 @@ export class CircuitBoardMode {
     const shroud = new THREE.Mesh(
       new THREE.BoxGeometry(8.8, 0.9, 4.6),
       new THREE.MeshStandardMaterial({
-        color: '#13162b',
+        color: '#161616',
         metalness: 0.75,
         roughness: 0.28,
       })
@@ -290,14 +290,14 @@ export class CircuitBoardMode {
       fanGroup.position.set(fx, 0.98, 0);
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(1.45, 0.08, 10, 32),
-        new THREE.MeshBasicMaterial({ color: '#a855f7' })
+        new THREE.MeshBasicMaterial({ color: '#00ff66' })
       );
       ring.rotation.x = Math.PI / 2;
       fanGroup.add(ring);
       for (let b = 0; b < 6; b++) {
         const blade = new THREE.Mesh(
           new THREE.BoxGeometry(1.25, 0.08, 0.2),
-          new THREE.MeshBasicMaterial({ color: '#c084fc' })
+          new THREE.MeshBasicMaterial({ color: '#e5e5e5' })
         );
         blade.rotation.y = (b / 6) * Math.PI * 2;
         fanGroup.add(blade);
@@ -306,7 +306,7 @@ export class CircuitBoardMode {
       this.gpuFans.push(fanGroup);
     }
 
-    const label = createLabelSprite('GPU MODULE', '#c084fc');
+    const label = createLabelSprite('GPU MODULE', '#f5f5f5');
     label.position.set(0, 1.0, 3.25);
     this.gpuGroup.add(label);
   }
@@ -337,7 +337,7 @@ export class CircuitBoardMode {
       this.traces.push(curve);
 
       const lineGeo = new THREE.BufferGeometry().setFromPoints(vecs);
-      const color = idx >= 6 ? '#00e5ff' : idx >= 5 ? '#c084fc' : idx >= 3 ? '#f59e0b' : '#38bdf8';
+      const color = idx >= 6 ? '#00ff66' : idx >= 5 ? '#f5f5f5' : idx >= 3 ? '#b5b5b5' : '#e5e5e5';
       this.group.add(
         new THREE.Line(
           lineGeo,
@@ -359,7 +359,7 @@ export class CircuitBoardMode {
       }
     });
 
-    const nicLabel = createLabelSprite('NIC / PORTS', '#00e5ff');
+    const nicLabel = createLabelSprite('NIC / PORTS', '#00ff66');
     nicLabel.scale.set(3.2, 0.8, 1);
     nicLabel.position.set(-13.8, 0.9, -8.2);
     this.group.add(nicLabel);
@@ -399,7 +399,7 @@ export class CircuitBoardMode {
     for (let i = 0; i < this.ramSegments.length; i++) {
       const seg = this.ramSegments[i];
       const active = seg.threshold <= ramRatio;
-      seg.mat.emissive.copy(active ? this._tmpColor : new THREE.Color('#0f172a'));
+      seg.mat.emissive.copy(active ? this._tmpColor : new THREE.Color('#171717'));
       seg.mat.emissiveIntensity = active
         ? 0.8 + 0.25 * Math.sin(this._pulseTime * 3 + i * 0.3)
         : 0.08;
@@ -420,7 +420,7 @@ export class CircuitBoardMode {
       chip.barFillMat.color.copy(this._tmpColor);
       chip.barFillMat.emissive.copy(this._tmpColor);
       const blink = Math.sin(this._pulseTime * (6 + ioLevel * 12) + i) > 0;
-      chip.ledMat.color.set(ioLevel > 0.08 && blink ? '#00f5d4' : '#0f3d33');
+      chip.ledMat.color.set(ioLevel > 0.08 && blink ? '#00ff66' : '#1f2922');
     }
 
     // GPU Fans

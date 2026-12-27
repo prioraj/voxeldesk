@@ -1,16 +1,16 @@
 :root {
-  --bg: #04070f;
-  --panel: rgba(7, 13, 25, 0.78);
-  --panel-strong: rgba(7, 13, 25, 0.92);
-  --border: rgba(0, 245, 212, 0.22);
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --text: #e2e8f0;
-  --muted: #8aa0bc;
-  --cyan: #00f5d4;
-  --blue: #38bdf8;
+  --bg: #060606;
+  --panel: rgba(12, 12, 12, 0.84);
+  --panel-strong: rgba(10, 10, 10, 0.94);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --cyan: #00ff66;
+  --blue: #d4d4d4;
   --amber: #f59e0b;
-  --pink: #ff5da2;
-  --purple: #c084fc;
+  --pink: #e5e5e5;
+  --purple: #e5e5e5;
   --danger: #ff2a6d;
 }
 
@@ -55,7 +55,7 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(0, 245, 212, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Top bar */
@@ -113,7 +113,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   border: 1px solid var(--border-subtle);
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(24, 24, 24, 0.85);
 }
 
 .status-dot {
@@ -145,7 +145,7 @@ body {
 
 .seg-group {
   display: inline-flex;
-  background: rgba(2, 6, 23, 0.75);
+  background: rgba(16, 16, 16, 0.85);
   border: 1px solid var(--border-subtle);
   border-radius: 7px;
   padding: 2px;
@@ -169,13 +169,13 @@ body {
 
 .hud-btn:hover {
   color: var(--text);
-  background: rgba(0, 245, 212, 0.08);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .hud-btn.active {
-  color: #031018;
+  color: #050505;
   background: var(--cyan);
-  box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
+  box-shadow: 0 0 12px rgba(0, 255, 102, 0.35);
 }
 
 .hud-btn.outline {
@@ -230,7 +230,7 @@ body {
   margin-top: 5px;
   height: 3px;
   border-radius: 2px;
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
@@ -334,9 +334,9 @@ body {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: 4px;
-  background: rgba(0, 229, 255, 0.1);
-  border: 1px solid rgba(0, 229, 255, 0.28);
-  color: #7df9ff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f5f5f5;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 

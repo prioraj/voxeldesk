@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
-const LOW_COLOR = new THREE.Color('#00f5d4');
-const MID_COLOR = new THREE.Color('#ffb703');
+const LOW_COLOR = new THREE.Color('#00ff66');
+const MID_COLOR = new THREE.Color('#f59e0b');
 const HIGH_COLOR = new THREE.Color('#ff2a6d');
 
 export function loadColor(pct, target = new THREE.Color()) {
@@ -20,9 +20,9 @@ export function lerp(a, b, alpha) {
 
 export function createGridTexture({
   size = 512,
-  bg = '#05080f',
-  minorColor = 'rgba(0, 245, 212, 0.08)',
-  majorColor = 'rgba(0, 245, 212, 0.24)',
+  bg = '#070707',
+  minorColor = 'rgba(255, 255, 255, 0.05)',
+  majorColor = 'rgba(255, 255, 255, 0.14)',
   minorStep = 32,
   majorStep = 128,
 } = {}) {
@@ -64,13 +64,13 @@ export function createGridTexture({
   return tex;
 }
 
-export function createWindowTexture(colorHex = '#00f5d4') {
+export function createWindowTexture(colorHex = '#ffffff') {
   const canvas = document.createElement('canvas');
   canvas.width = 64;
   canvas.height = 128;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#090f1d';
+  ctx.fillStyle = '#0d0d0d';
   ctx.fillRect(0, 0, 64, 128);
 
   for (let y = 6; y < 124; y += 10) {
@@ -90,13 +90,13 @@ export function createWindowTexture(colorHex = '#00f5d4') {
   return tex;
 }
 
-export function createLabelSprite(text, color = '#7df9ff') {
+export function createLabelSprite(text, color = '#f5f5f5') {
   const canvas = document.createElement('canvas');
   canvas.width = 256;
   canvas.height = 64;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = 'rgba(4, 9, 18, 0.92)';
+  ctx.fillStyle = 'rgba(10, 10, 10, 0.92)';
   ctx.strokeStyle = color;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
