@@ -8,7 +8,10 @@ import platform
 import shutil
 import socket
 import subprocess
+import sys
+import threading
 import time
+import webbrowser
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -280,7 +283,33 @@ async def telemetry_ws(ws: WebSocket) -> None:
         connected_clients.discard(ws)
 
 
-# Serve built frontend automatically if `dist/` exists
-DIST_DIR = Path(__file__).resolve().parent.parent / "dist"
+# Serve built frontend automatically (works both from source and PyInstaller bundle)
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    DIST_DIR = Path(sys._MEIPASS) / "dist"
+else:
+    DIST_DIR = Path(__file__).resolve().parent.parent / "dist"
 if DIST_DIR.exists():
     app.mount("/", StaticFiles(directory=str(DIST_DIR), html=True), name="static")
+
+
+def _open_browser_later(url: str, delay: float = 1.2) -> None:
+    def _runner() -> None:
+        time.sleep(delay)
+        try:
+            webbrowser.open(url)
+        except Exception:
+            pass
+
+    threading.Thread(target=_runner, daemon=True).start()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    port = int(os.environ.get("VOXELDESK_PORT", "8765"))
+    no_browser = os.environ.get("VOXELDESK_NO_BROWSER", "").lower() in ("1", "true", "yes")
+    url = f"http://127.0.0.1:{port}"
+    print(f"VoxelDesk running at {url}  (press Ctrl+C to quit)")
+    if not no_browser:
+        _open_browser_later(url)
+    uvicorn.run(app, host="127.0.0.1", port=port, log_level="info")

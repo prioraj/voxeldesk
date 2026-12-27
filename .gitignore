@@ -6,6 +6,9 @@ __pycache__/
 
 # Build output
 dist/
+build/
+release/
+*.spec
 
 # Logs & local env
 *.log
